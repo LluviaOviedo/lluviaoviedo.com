@@ -216,6 +216,20 @@ WORK = [
      "Kit de lentes Eagle Eyes con caja, estuche y funda", "Eagle Eyes sunglasses kit with box, case and pouch"),
     ("sensa-weight-loss-system-kit-mes-1.webp", 300, 300, "SENSA", "Weight Loss System", "Weight Loss System",
      "Kit SENSA Weight Loss System, mes 1", "SENSA Weight Loss System kit, month 1"),
+    ("logo-didi.webp", 800, 800, "DiDi", "Marca cliente", "Client brand",
+     "Logo de DiDi", "DiDi logo"),
+    ("logo-american-express.webp", 800, 800, "American Express", "Marca cliente", "Client brand",
+     "Logo de American Express", "American Express logo"),
+    ("logo-audi.webp", 800, 800, "Audi", "Marca cliente", "Client brand",
+     "Logo de Audi", "Audi logo"),
+    ("logo-grunenthal.webp", 800, 800, "Grünenthal", "Marca cliente", "Client brand",
+     "Logo de Grünenthal", "Grünenthal logo"),
+    ("logo-zoetis.webp", 800, 800, "Zoetis", "Marca cliente", "Client brand",
+     "Logo de Zoetis", "Zoetis logo"),
+    ("logo-mga-entertainment.webp", 800, 800, "MGA Entertainment", "Marca cliente", "Client brand",
+     "Logo de MGA Entertainment", "MGA Entertainment logo"),
+    ("logo-tork.webp", 800, 800, "Tork", "Marca cliente", "Client brand",
+     "Logo de Tork", "Tork logo"),
 ]
 
 # Logos de marcas: (archivo, ancho, alto, nombre)
