@@ -19,16 +19,16 @@ CONTENT = {
         "alt_label": "EN",
         "alt_path": "/en/",
         "title": "Lluvia Oviedo · Especialista en Marketing Digital",
-        "desc": "Especialista en Marketing y Marketing Digital con 14 años de experiencia en estrategia, brand management, desarrollo de producto, retail y performance digital. CDMX.",
+        "desc": "Especialista en Marketing y Marketing Digital con 15 años de experiencia en estrategia, brand management, desarrollo de producto, retail y performance digital. CDMX.",
         "nav": ["Portafolio", "Perfil", "Experiencia", "Formación", "Contacto"],
         "eyebrow": "Especialista en Marketing Digital",
-        "hero_lead": "14 años convirtiendo estrategia en crecimiento: marcas más fuertes, campañas medibles y equipos alineados con el negocio.",
+        "hero_lead": "15 años convirtiendo estrategia en crecimiento: marcas más fuertes, campañas medibles y equipos alineados con el negocio.",
         "cta_primary": "Hablemos",
         "cta_secondary": "Ver experiencia",
         "location": "Ciudad de México",
         "available": "Disponible para nuevos proyectos",
         "stats": [
-            ("14", "años de experiencia"),
+            ("15", "años de experiencia"),
             ("400%", "crecimiento de portafolio"),
             ("100+", "productos desarrollados"),
             ("38 MDP", "en ventas anuales"),
@@ -36,7 +36,7 @@ CONTENT = {
         "about_kicker": "Perfil",
         "about_title": "Estrategia, marca y <em>resultados</em>.",
         "about": [
-            "Especialista en Marketing y Marketing Digital con 14 años de experiencia en estrategias de marketing, comunicación, brand management, desarrollo de productos, retail y campañas de performance digital.",
+            "Especialista en Marketing y Marketing Digital con 15 años de experiencia en estrategias de marketing, comunicación, brand management, desarrollo de productos, retail y campañas de performance digital.",
             "Experiencia liderando equipos multidisciplinarios, gestionando presupuestos y desarrollando estrategias comerciales enfocadas en la expansión del negocio, generación de nuevas oportunidades, ventas y crecimiento de marca. Profesional estratégica, orientada a resultados y con habilidades de liderazgo y visión de negocio.",
         ],
         "skills_title": "Habilidades",
@@ -104,16 +104,16 @@ CONTENT = {
         "alt_label": "ES",
         "alt_path": "/",
         "title": "Lluvia Oviedo · Digital Marketing Specialist",
-        "desc": "Marketing and Digital Marketing Specialist with 14 years of experience in strategy, brand management, product development, retail and digital performance. Mexico City.",
+        "desc": "Marketing and Digital Marketing Specialist with 15 years of experience in strategy, brand management, product development, retail and digital performance. Mexico City.",
         "nav": ["Portfolio", "Profile", "Experience", "Education", "Contact"],
         "eyebrow": "Digital Marketing Specialist",
-        "hero_lead": "14 years turning strategy into growth: stronger brands, measurable campaigns and teams aligned with the business.",
+        "hero_lead": "15 years turning strategy into growth: stronger brands, measurable campaigns and teams aligned with the business.",
         "cta_primary": "Let’s talk",
         "cta_secondary": "See experience",
         "location": "Mexico City",
         "available": "Open to new opportunities",
         "stats": [
-            ("14", "years of experience"),
+            ("15", "years of experience"),
             ("400%", "portfolio growth"),
             ("100+", "products developed"),
             ("MXN 38M", "in annual sales"),
@@ -121,7 +121,7 @@ CONTENT = {
         "about_kicker": "Profile",
         "about_title": "Strategy, brand and <em>results</em>.",
         "about": [
-            "Marketing and Digital Marketing Specialist with 14 years of experience in marketing strategies, communications, brand management, product development, retail, and digital performance campaigns.",
+            "Marketing and Digital Marketing Specialist with 15 years of experience in marketing strategies, communications, brand management, product development, retail, and digital performance campaigns.",
             "Experienced in leading multidisciplinary teams, managing budgets, and developing business strategies focused on commercial expansion, new business opportunities, sales growth, and brand development. A strategic, results-driven professional with strong leadership skills and business acumen.",
         ],
         "skills_title": "Skills",
@@ -363,7 +363,7 @@ def render(lang, c):
           <img src="/assets/lluvia-oviedo.jpg" width="720" height="960" alt="{e(c["photo_alt"])}" fetchpriority="high">
         </picture>
       </div>
-      <div class="badge"><span>14</span><small>{e(c["stats"][0][1])}</small></div>
+      <div class="badge"><span>15</span><small>{e(c["stats"][0][1])}</small></div>
     </figure>
   </section>
 
