@@ -350,7 +350,7 @@ def render(lang, c):
 <script type="application/ld+json">{jsonld}</script>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div></div>
+<div class="bg" aria-hidden="true"><canvas class="water"></canvas><canvas class="lights"></canvas><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div></div>
 
 <header class="topbar" id="top">
   <a class="logo" href="{c["path"]}" aria-label="Lluvia Oviedo">LO<span>.</span></a>
@@ -375,7 +375,7 @@ def render(lang, c):
       <div class="portrait-frame">
         <picture>
           <source srcset="/assets/lluvia-oviedo.webp" type="image/webp">
-          <img src="/assets/lluvia-oviedo.jpg" width="900" height="1200" alt="{e(c["photo_alt"])}" fetchpriority="high">
+          <img src="/assets/lluvia-oviedo.jpg" width="720" height="960" alt="{e(c["photo_alt"])}" fetchpriority="high">
         </picture>
       </div>
       <div class="badge"><span>14</span><small>{e(c["stats"][0][1])}</small></div>
@@ -384,6 +384,10 @@ def render(lang, c):
 
   <section class="section work" id="{nav_ids[0]}">
     <div class="sec-head reveal"><span class="kicker">01 — {e(c["work_kicker"])}</span><h2>{c["work_title"]}</h2></div>
+    <div class="brands reveal">
+      <h3>{e(c["brands_title"])}</h3>
+      <div class="marquee"><ul class="marquee-list">{logo_items}</ul><ul class="marquee-list" aria-hidden="true">{logo_dupe}</ul></div>
+    </div>
     <div class="carousel reveal" role="region" aria-roledescription="carousel" aria-label="{e(c["work_label"])}">
       <div class="carousel-track" tabindex="0">{slides}
       </div>
@@ -392,10 +396,6 @@ def render(lang, c):
         <button class="car-btn car-prev" type="button" aria-label="{e(c["work_prev"])}">{ICON_PREV}</button>
         <button class="car-btn car-next" type="button" aria-label="{e(c["work_next"])}">{ICON_NEXT}</button>
       </div>
-    </div>
-    <div class="brands reveal">
-      <h3>{e(c["brands_title"])}</h3>
-      <div class="marquee"><ul class="marquee-list">{logo_items}</ul><ul class="marquee-list" aria-hidden="true">{logo_dupe}</ul></div>
     </div>
   </section>
 
