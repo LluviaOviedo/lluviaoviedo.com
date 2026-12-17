@@ -228,6 +228,7 @@ WORK = [g[i] for i in range(max(map(len, _g))) for g in _g if i < len(g)]
 # Logos de marcas: (archivo, ancho, alto, nombre)
 BRANDS = [
     ("didi-logo.webp", 740, 240, "DiDi"),
+    ("nutrisa-logo.webp", 572, 240, "Nutrisa"),
     ("movistar-logo.webp", 263, 240, "Movistar"),
     ("audi-logo.webp", 378, 240, "Audi"),
     ("american-express-logo.webp", 240, 240, "American Express"),
