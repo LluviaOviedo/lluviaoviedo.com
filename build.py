@@ -186,6 +186,8 @@ CONTENT = {
 
 # Carrusel de portafolio: (archivo, ancho, alto, marca, texto ES, texto EN, alt ES, alt EN)
 WORK = [
+    ("audi-newsletter-mexico.webp", 1280, 800, "Audi de México", "Newsletter digital mensual", "Monthly digital newsletter",
+     "Portada del newsletter digital de Audi de México con el Audi Q6 Sportback e-tron", "Audi Mexico digital newsletter home featuring the Audi Q6 Sportback e-tron"),
     ("didi-food-valla-viernes-gratis-bogota.webp", 1536, 485, "DiDi Food", "Valla espectacular · Bogotá", "Billboard · Bogotá",
      "Valla de DiDi Food: viernes gratis de DiDi, con una pizza", "DiDi Food billboard: free Fridays from DiDi, with a pizza"),
     ("didi-food-halloween-espanta-tu-antojo.webp", 1280, 662, "DiDi Food", "Campaña de Halloween · México", "Halloween campaign · Mexico",
@@ -219,8 +221,8 @@ WORK = [
 ]
 
 # Mezcla: alterna campañas y productos
-_g = [[w for w in WORK if w[0].startswith("didi-")],
-      [w for w in WORK if not w[0].startswith("didi-")]]
+_g = [[w for w in WORK if w[0].startswith(("audi-", "didi-"))],
+      [w for w in WORK if not w[0].startswith(("audi-", "didi-"))]]
 WORK = [g[i] for i in range(max(map(len, _g))) for g in _g if i < len(g)]
 
 # Logos de marcas: (archivo, ancho, alto, nombre)
