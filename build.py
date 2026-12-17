@@ -20,7 +20,7 @@ CONTENT = {
         "alt_path": "/en/",
         "title": "Lluvia Oviedo · Especialista en Marketing Digital",
         "desc": "Especialista en Marketing y Marketing Digital con 14 años de experiencia en estrategia, brand management, desarrollo de producto, retail y performance digital. CDMX.",
-        "nav": ["Perfil", "Experiencia", "Portafolio", "Formación", "Contacto"],
+        "nav": ["Portafolio", "Perfil", "Experiencia", "Formación", "Contacto"],
         "eyebrow": "Especialista en Marketing Digital",
         "hero_lead": "14 años convirtiendo estrategia en crecimiento: marcas más fuertes, campañas medibles y equipos alineados con el negocio.",
         "cta_primary": "Hablemos",
@@ -105,7 +105,7 @@ CONTENT = {
         "alt_path": "/",
         "title": "Lluvia Oviedo · Digital Marketing Specialist",
         "desc": "Marketing and Digital Marketing Specialist with 14 years of experience in strategy, brand management, product development, retail and digital performance. Mexico City.",
-        "nav": ["Profile", "Experience", "Portfolio", "Education", "Contact"],
+        "nav": ["Portfolio", "Profile", "Experience", "Education", "Contact"],
         "eyebrow": "Digital Marketing Specialist",
         "hero_lead": "14 years turning strategy into growth: stronger brands, measurable campaigns and teams aligned with the business.",
         "cta_primary": "Let’s talk",
@@ -232,6 +232,12 @@ WORK = [
      "Logo de Tork", "Tork logo"),
 ]
 
+# Mezcla: alterna campañas, productos y logos
+_g = [[w for w in WORK if w[0].startswith("didi-")],
+      [w for w in WORK if not w[0].startswith(("didi-", "logo-"))],
+      [w for w in WORK if w[0].startswith("logo-")]]
+WORK = [g[i] for i in range(max(map(len, _g))) for g in _g if i < len(g)]
+
 # Logos de marcas: (archivo, ancho, alto, nombre)
 BRANDS = [
     ("didi-logo.webp", 740, 240, "DiDi"),
@@ -256,7 +262,7 @@ ICON_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.3 5.3a1 1
 def render(lang, c):
     e = html.escape
     wa_link = f"https://wa.me/{WA_NUMBER}?text={quote(c['wa_msg'])}"
-    nav_ids = ["perfil", "experiencia", "portafolio", "formacion", "contacto"] if lang == "es" else ["profile", "experience", "portfolio", "education", "contact"]
+    nav_ids = ["portafolio", "perfil", "experiencia", "formacion", "contacto"] if lang == "es" else ["portfolio", "profile", "experience", "education", "contact"]
 
     nav = "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in zip(nav_ids, c["nav"]))
     stats = "".join(
@@ -361,7 +367,7 @@ def render(lang, c):
       <p class="lead reveal">{e(c["hero_lead"])}</p>
       <div class="actions reveal">
         <a class="btn primary" href="#{nav_ids[4]}">{e(c["cta_primary"])} {ICON_ARROW}</a>
-        <a class="btn ghost" href="#{nav_ids[1]}">{e(c["cta_secondary"])}</a>
+        <a class="btn ghost" href="#{nav_ids[2]}">{e(c["cta_secondary"])}</a>
       </div>
       <p class="loc reveal">{ICON_PIN} {e(c["location"])}</p>
     </div>
@@ -376,29 +382,8 @@ def render(lang, c):
     </figure>
   </section>
 
-  <section class="stats" aria-label="Highlights">{stats}</section>
-
-  <section class="section about" id="{nav_ids[0]}">
-    <div class="sec-head reveal"><span class="kicker">01 — {e(c["about_kicker"])}</span><h2>{c["about_title"]}</h2></div>
-    <div class="about-grid">
-      <div class="about-text reveal">{about}</div>
-      <div class="about-side reveal">
-        <h3>{e(c["focus_title"])}</h3>
-        <ul class="tags">{focus}</ul>
-        <h3>{e(c["skills_title"])}</h3>
-        <ul class="tags soft">{skills}</ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="{nav_ids[1]}">
-    <div class="sec-head reveal"><span class="kicker">02 — {e(c["exp_kicker"])}</span><h2>{c["exp_title"]}</h2></div>
-    <div class="timeline">{jobs_html}
-    </div>
-  </section>
-
-  <section class="section work" id="{nav_ids[2]}">
-    <div class="sec-head reveal"><span class="kicker">03 — {e(c["work_kicker"])}</span><h2>{c["work_title"]}</h2></div>
+  <section class="section work" id="{nav_ids[0]}">
+    <div class="sec-head reveal"><span class="kicker">01 — {e(c["work_kicker"])}</span><h2>{c["work_title"]}</h2></div>
     <div class="carousel reveal" role="region" aria-roledescription="carousel" aria-label="{e(c["work_label"])}">
       <div class="carousel-track" tabindex="0">{slides}
       </div>
@@ -411,6 +396,27 @@ def render(lang, c):
     <div class="brands reveal">
       <h3>{e(c["brands_title"])}</h3>
       <div class="marquee"><ul class="marquee-list">{logo_items}</ul><ul class="marquee-list" aria-hidden="true">{logo_dupe}</ul></div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Highlights">{stats}</section>
+
+  <section class="section about" id="{nav_ids[1]}">
+    <div class="sec-head reveal"><span class="kicker">02 — {e(c["about_kicker"])}</span><h2>{c["about_title"]}</h2></div>
+    <div class="about-grid">
+      <div class="about-text reveal">{about}</div>
+      <div class="about-side reveal">
+        <h3>{e(c["focus_title"])}</h3>
+        <ul class="tags">{focus}</ul>
+        <h3>{e(c["skills_title"])}</h3>
+        <ul class="tags soft">{skills}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="{nav_ids[2]}">
+    <div class="sec-head reveal"><span class="kicker">03 — {e(c["exp_kicker"])}</span><h2>{c["exp_title"]}</h2></div>
+    <div class="timeline">{jobs_html}
     </div>
   </section>
 

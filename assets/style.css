@@ -323,3 +323,5 @@ h1 .last { font-style: italic; font-weight: 400; background: var(--grad); -webki
   .marquee-list { flex-wrap: wrap; flex: 1; padding: 0; }
   .marquee-list[aria-hidden] { display: none; }
 }
+.hero + .work { padding-top: clamp(16px, 3vw, 40px); }
+.work + .stats { margin-top: clamp(64px, 9vw, 110px); }
