@@ -226,6 +226,8 @@ _g = [[w for w in WORK if w[0].startswith(("audi-", "didi-"))],
 WORK = [g[i] for i in range(max(map(len, _g))) for g in _g if i < len(g)]
 
 # Logos de marcas: (archivo, ancho, alto, nombre)
+LOGO_BUG = '''<svg class="logo-bug" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d3a8"/><stop offset=".4" stop-color="#e2bd8e"/><stop offset="1" stop-color="#cf8c7a"/></linearGradient></defs><circle cx="20" cy="20" r="18.5" fill="none" stroke="url(#lg)" stroke-width="1.6"/><g transform="translate(8.5 6) scale(.64)"><path d="M13 6.5Q10 2 7 2.5M23 6.5Q26 2 29 2.5" fill="none" stroke="url(#lg)" stroke-width="1.6" stroke-linecap="round"/><circle cx="18" cy="10" r="5.5" fill="url(#lg)"/><ellipse cx="18" cy="24.5" rx="14" ry="14" fill="url(#lg)" stroke="#0a0a0d" stroke-width="1.6"/><path d="M18 11.5V38.5" stroke="#0a0a0d" stroke-width="1.8"/><g fill="#0a0a0d"><circle cx="11" cy="19" r="2.6"/><circle cx="25" cy="19" r="2.6"/><circle cx="9.5" cy="28" r="2.2"/><circle cx="26.5" cy="28" r="2.2"/><circle cx="14" cy="33.5" r="1.8"/><circle cx="22" cy="33.5" r="1.8"/></g></g></svg>'''
+
 BRANDS = [
     ("didi-logo.webp", 740, 240, "DiDi"),
     ("nutrisa-logo.webp", 572, 240, "Nutrisa"),
@@ -341,7 +343,7 @@ def render(lang, c):
 <div class="bg" aria-hidden="true"><canvas class="water"></canvas><canvas class="lights"></canvas><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div></div>
 
 <header class="topbar" id="top">
-  <a class="logo" href="{c["path"]}" aria-label="Lluvia Oviedo">LO<span>.</span></a>
+  <a class="logo" href="{c["path"]}" aria-label="Lluvia Oviedo">{LOGO_BUG}<span class="logo-text">LO</span></a>
   <nav class="nav" aria-label="Main">{nav}</nav>
   <a class="lang" href="{c["alt_path"]}" hreflang="{c["alt_lang"]}" lang="{c["alt_lang"]}">{c["alt_label"]}</a>
 </header>
