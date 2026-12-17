@@ -78,6 +78,61 @@
     });
   }
 
+  // Carrusel de portafolio
+  document.querySelectorAll('.carousel').forEach(function (car) {
+    var track = car.querySelector('.carousel-track');
+    var prev = car.querySelector('.car-prev');
+    var next = car.querySelector('.car-next');
+    var toggle = car.querySelector('.car-toggle');
+    var icon = toggle.querySelector('span');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var playing = !reduce, hover = false, timer = null;
+
+    function atEnd() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
+    function step(dir) {
+      var slides = track.querySelectorAll('.slide');
+      var x = track.scrollLeft, target = dir > 0 ? track.scrollWidth : 0;
+      for (var i = 0; i < slides.length; i++) {
+        var left = slides[i].offsetLeft - track.offsetLeft;
+        if (dir > 0 && left > x + 4) { target = left; break; }
+        if (dir < 0 && left < x - 4) target = left;
+      }
+      track.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function update() {
+      prev.disabled = track.scrollLeft <= 4;
+      next.disabled = atEnd();
+    }
+    function tick() {
+      if (!playing || hover || document.hidden) return;
+      if (atEnd()) track.scrollTo({ left: 0, behavior: 'smooth' }); else step(1);
+    }
+    function setPlaying(p) {
+      playing = p;
+      icon.className = p ? 'i-pause' : 'i-play';
+      toggle.setAttribute('aria-label', toggle.getAttribute(p ? 'data-pause' : 'data-play'));
+      clearInterval(timer);
+      if (p) timer = setInterval(tick, 4000);
+    }
+
+    prev.addEventListener('click', function () { setPlaying(false); step(-1); });
+    next.addEventListener('click', function () { setPlaying(false); step(1); });
+    toggle.addEventListener('click', function () { setPlaying(!playing); });
+    track.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); setPlaying(false); step(1); }
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); setPlaying(false); step(-1); }
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    car.addEventListener('mouseenter', function () { hover = true; });
+    car.addEventListener('mouseleave', function () { hover = false; });
+    car.addEventListener('focusin', function () { hover = true; });
+    car.addEventListener('focusout', function () { hover = false; });
+    track.addEventListener('touchstart', function () { setPlaying(false); }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+    setPlaying(playing);
+  });
+
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();

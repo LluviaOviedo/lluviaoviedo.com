@@ -20,7 +20,7 @@ CONTENT = {
         "alt_path": "/en/",
         "title": "Lluvia Oviedo · Especialista en Marketing Digital",
         "desc": "Especialista en Marketing y Marketing Digital con 14 años de experiencia en estrategia, brand management, desarrollo de producto, retail y performance digital. CDMX.",
-        "nav": ["Perfil", "Experiencia", "Formación", "Contacto"],
+        "nav": ["Perfil", "Experiencia", "Portafolio", "Formación", "Contacto"],
         "eyebrow": "Especialista en Marketing Digital",
         "hero_lead": "14 años convirtiendo estrategia en crecimiento: marcas más fuertes, campañas medibles y equipos alineados con el negocio.",
         "cta_primary": "Hablemos",
@@ -63,6 +63,14 @@ CONTENT = {
              "Evalué y desarrollé nuevos productos con proveedores nacionales e internacionales; coordiné la logística, el catálogo online y la capacitación del personal en todos los productos de marca propia.",
              ["100+ productos en 2 años", "38 MDP ventas anuales", "+18% crecimiento"]),
         ],
+        "work_kicker": "Portafolio",
+        "work_title": "Marcas y campañas en las que he <em>trabajado</em>",
+        "work_label": "Carrusel de proyectos",
+        "work_prev": "Anterior",
+        "work_next": "Siguiente",
+        "work_pause": "Pausar carrusel",
+        "work_play": "Reproducir carrusel",
+        "brands_title": "Marcas",
         "edu_kicker": "Formación",
         "edu_title": "Formación <em>académica</em>",
         "edu": [
@@ -97,7 +105,7 @@ CONTENT = {
         "alt_path": "/",
         "title": "Lluvia Oviedo · Digital Marketing Specialist",
         "desc": "Marketing and Digital Marketing Specialist with 14 years of experience in strategy, brand management, product development, retail and digital performance. Mexico City.",
-        "nav": ["Profile", "Experience", "Education", "Contact"],
+        "nav": ["Profile", "Experience", "Portfolio", "Education", "Contact"],
         "eyebrow": "Digital Marketing Specialist",
         "hero_lead": "14 years turning strategy into growth: stronger brands, measurable campaigns and teams aligned with the business.",
         "cta_primary": "Let’s talk",
@@ -140,6 +148,14 @@ CONTENT = {
              "Evaluated and developed new products with national and international suppliers, coordinated logistics, managed the online catalog and trained staff on private label products.",
              ["100+ products in 2 years", "MXN 38M annual sales", "+18% YoY growth"]),
         ],
+        "work_kicker": "Portfolio",
+        "work_title": "Brands and campaigns I’ve <em>worked on</em>",
+        "work_label": "Project carousel",
+        "work_prev": "Previous",
+        "work_next": "Next",
+        "work_pause": "Pause carousel",
+        "work_play": "Play carousel",
+        "brands_title": "Brands",
         "edu_kicker": "Education",
         "edu_title": "Academic <em>background</em>",
         "edu": [
@@ -168,16 +184,65 @@ CONTENT = {
     },
 }
 
+# Carrusel de portafolio: (archivo, ancho, alto, marca, texto ES, texto EN, alt ES, alt EN)
+WORK = [
+    ("didi-food-valla-viernes-gratis-bogota.webp", 1536, 485, "DiDi Food", "Valla espectacular · Bogotá", "Billboard · Bogotá",
+     "Valla de DiDi Food: viernes gratis de DiDi, con una pizza", "DiDi Food billboard: free Fridays from DiDi, with a pizza"),
+    ("didi-food-halloween-espanta-tu-antojo.webp", 1280, 662, "DiDi Food", "Campaña de Halloween · México", "Halloween campaign · Mexico",
+     "DiDi Food Halloween: Espanta tu antojo, con donas decoradas", "DiDi Food Halloween key visual with decorated donuts"),
+    ("didi-paid-social-80-off-mercado-pago.webp", 800, 800, "DiDi", "Paid social · Meta y TikTok", "Paid social · Meta & TikTok",
+     "Anuncio de DiDi: hasta 80% off en tu primer viaje pagando con Mercado Pago", "DiDi ad: up to 80% off your first ride with Mercado Pago"),
+    ("didi-paid-social-pinguino-70-off.webp", 800, 800, "DiDi", "Paid social · Meta y TikTok", "Paid social · Meta & TikTok",
+     "Anuncio de DiDi con un pingüino: llegá fresco al laburo, hasta 70% off", "DiDi ad with a penguin: up to 70% off"),
+    ("didi-paid-social-llega-fresco-al-laburo.webp", 800, 800, "DiDi", "Paid social · Meta y TikTok", "Paid social · Meta & TikTok",
+     "Anuncio de DiDi: llegá fresco al laburo, hasta 70% off más 10% adicional", "DiDi ad: up to 70% off plus an extra 10%"),
+    ("didi-fleet-paid-social-alquila-tu-auto.webp", 800, 800, "DiDi Fleet", "Paid social · Conductores", "Paid social · Drivers",
+     "Anuncio de DiDi Fleet: tu auto genera ingresos extras, alquilalo ahora", "DiDi Fleet ad: rent out your car for extra income"),
+    ("didi-paid-social-arabe-50-descuento.webp", 640, 640, "DiDi", "Paid social · Medio Oriente", "Paid social · Middle East",
+     "Anuncio de DiDi en árabe: 50% de descuento en tu primer viaje", "DiDi ad in Arabic: 50% off your first ride"),
+    ("nutrisa-cereales-crujibran-granola-fit-muesli.webp", 575, 384, "Nutrisa", "Cereales Crujibran, Granola Fit y Muesli", "Crujibran, Granola Fit & Muesli cereals",
+     "Cereales Nutrisa Crujibran, Granola Fit y Muesli", "Nutrisa Crujibran, Granola Fit and Muesli cereals"),
+    ("nutrisa-desmaquillantes-bifasicos-almendras-argan-papaya.webp", 447, 447, "Nutrisa", "Desmaquillantes bifásicos", "Two-phase makeup removers",
+     "Desmaquillantes bifásicos Nutrisa de almendras, argán y papaya", "Nutrisa two-phase makeup removers: almond, argan and papaya"),
+    ("nutrisa-sport-l-carnitina-liquida-pina-frutos-rojos.webp", 396, 396, "Nutrisa Sport", "L-Carnitina líquida", "Liquid L-Carnitine",
+     "L-Carnitina líquida Nutrisa Sport sabor piña y frutos rojos", "Nutrisa Sport liquid L-Carnitine, pineapple and berry"),
+    ("green-carpet-tapete-sanitario-mascotas-mediano.webp", 1200, 900, "Green Carpet", "Tapete sanitario para mascotas", "Pet training pad",
+     "Tapete sanitario para mascotas Green Carpet, tamaño mediano", "Green Carpet medium pet training pad"),
+    ("green-carpet-entrenador-spray-atrayente-repelente.webp", 471, 500, "Green Carpet", "Entrenador en spray", "Training spray",
+     "Spray entrenador atrayente y repelente Green Carpet", "Green Carpet attractant and repellent training spray"),
+    ("colageina-10-gold-colageno-hidrolizado.webp", 793, 1200, "Colageína 10", "Colágeno hidrolizado Gold", "Gold hydrolyzed collagen",
+     "Colageína 10 Gold, colágeno hidrolizado", "Colageína 10 Gold hydrolyzed collagen"),
+    ("eagle-eyes-lentes-kit-caja-estuche-funda.webp", 1200, 1200, "Eagle Eyes", "Kit de lentes", "Sunglasses kit",
+     "Kit de lentes Eagle Eyes con caja, estuche y funda", "Eagle Eyes sunglasses kit with box, case and pouch"),
+    ("sensa-weight-loss-system-kit-mes-1.webp", 300, 300, "SENSA", "Weight Loss System", "Weight Loss System",
+     "Kit SENSA Weight Loss System, mes 1", "SENSA Weight Loss System kit, month 1"),
+]
+
+# Logos de marcas: (archivo, ancho, alto, nombre)
+BRANDS = [
+    ("didi-logo.webp", 740, 240, "DiDi"),
+    ("movistar-logo.webp", 263, 240, "Movistar"),
+    ("audi-logo.webp", 378, 240, "Audi"),
+    ("american-express-logo.webp", 240, 240, "American Express"),
+    ("grunenthal-logo.webp", 451, 240, "Grünenthal"),
+    ("zoetis-logo.webp", 612, 240, "Zoetis"),
+    ("mga-entertainment-logo.webp", 342, 184, "MGA Entertainment"),
+    ("tork-logo.webp", 440, 240, "Tork"),
+    ("koblenz-logo.webp", 311, 68, "Koblenz"),
+]
+
 ICON_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.4l8 5.1 8-5.1V7H4Zm16 2.8-7.46 4.75a1 1 0 0 1-1.08 0L4 9.8V17h16V9.8Z"/></svg>'
 ICON_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.1.82.83-3.03-.2-.31a8.2 8.2 0 1 1 6.95 3.85Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.7 6.7 0 0 1-1.98-1.22 7.5 7.5 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5l.37-.44c.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.85 4.85 0 0 0 1.02 2.57c.12.17 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>'
 ICON_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7Zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5Z"/></svg>'
+ICON_PREV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.7 5.3a1 1 0 0 1 0 1.4L10.41 12l5.3 5.3a1 1 0 0 1-1.42 1.4l-6-6a1 1 0 0 1 0-1.4l6-6a1 1 0 0 1 1.42 0Z"/></svg>'
+ICON_NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4-1.4l5.29-5.3-5.3-5.3a1 1 0 0 1 0-1.4Z"/></svg>'
 ICON_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4-1.4l4.29-4.3H4a1 1 0 1 1 0-2h13.59L13.3 6.7a1 1 0 0 1 0-1.4Z"/></svg>'
 
 
 def render(lang, c):
     e = html.escape
     wa_link = f"https://wa.me/{WA_NUMBER}?text={quote(c['wa_msg'])}"
-    nav_ids = ["perfil", "experiencia", "formacion", "contacto"] if lang == "es" else ["profile", "experience", "education", "contact"]
+    nav_ids = ["perfil", "experiencia", "portafolio", "formacion", "contacto"] if lang == "es" else ["profile", "experience", "portfolio", "education", "contact"]
 
     nav = "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in zip(nav_ids, c["nav"]))
     stats = "".join(
@@ -211,6 +276,24 @@ def render(lang, c):
     edu = "".join(
         f'<div class="edu-card reveal"><span class="edu-years">{e(y)}</span><h3>{e(d)}</h3><p>{e(s)}</p></div>'
         for y, d, s in c["edu"]
+    )
+
+    ai = 6 if lang == "es" else 7
+    slides = "".join(
+        f'''
+        <figure class="slide" role="group" aria-roledescription="slide" aria-label="{i + 1} / {len(WORK)}">
+          <div class="slide-img" style="--ar: {w} / {h}"><img src="/assets/portafolio/{f}" width="{w}" height="{h}" alt="{e(w_[ai])}" loading="lazy" decoding="async"></div>
+          <figcaption><strong>{e(brand)}</strong><span>{e(w_[4 if lang == "es" else 5])}</span></figcaption>
+        </figure>'''
+        for i, w_ in enumerate(WORK) for (f, w, h, brand) in [w_[:4]]
+    )
+    logo_items = "".join(
+        f'<li><img src="/assets/marcas/{f}" width="{w}" height="{h}" alt="{e(n)}" loading="lazy" decoding="async"></li>'
+        for f, w, h, n in BRANDS
+    )
+    logo_dupe = "".join(
+        f'<li><img src="/assets/marcas/{f}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async"></li>'
+        for f, w, h, n in BRANDS
     )
 
     canonical = SITE + c["path"]
@@ -263,7 +346,7 @@ def render(lang, c):
       <p class="role reveal">{e(c["eyebrow"])}</p>
       <p class="lead reveal">{e(c["hero_lead"])}</p>
       <div class="actions reveal">
-        <a class="btn primary" href="#{nav_ids[3]}">{e(c["cta_primary"])} {ICON_ARROW}</a>
+        <a class="btn primary" href="#{nav_ids[4]}">{e(c["cta_primary"])} {ICON_ARROW}</a>
         <a class="btn ghost" href="#{nav_ids[1]}">{e(c["cta_secondary"])}</a>
       </div>
       <p class="loc reveal">{ICON_PIN} {e(c["location"])}</p>
@@ -300,15 +383,32 @@ def render(lang, c):
     </div>
   </section>
 
-  <section class="section" id="{nav_ids[2]}">
-    <div class="sec-head reveal"><span class="kicker">03 — {e(c["edu_kicker"])}</span><h2>{c["edu_title"]}</h2></div>
+  <section class="section work" id="{nav_ids[2]}">
+    <div class="sec-head reveal"><span class="kicker">03 — {e(c["work_kicker"])}</span><h2>{c["work_title"]}</h2></div>
+    <div class="carousel reveal" role="region" aria-roledescription="carousel" aria-label="{e(c["work_label"])}">
+      <div class="carousel-track" tabindex="0">{slides}
+      </div>
+      <div class="carousel-controls">
+        <button class="car-btn car-toggle" type="button" data-pause="{e(c["work_pause"])}" data-play="{e(c["work_play"])}" aria-label="{e(c["work_pause"])}"><span class="i-pause" aria-hidden="true"></span></button>
+        <button class="car-btn car-prev" type="button" aria-label="{e(c["work_prev"])}">{ICON_PREV}</button>
+        <button class="car-btn car-next" type="button" aria-label="{e(c["work_next"])}">{ICON_NEXT}</button>
+      </div>
+    </div>
+    <div class="brands reveal">
+      <h3>{e(c["brands_title"])}</h3>
+      <div class="marquee"><ul class="marquee-list">{logo_items}</ul><ul class="marquee-list" aria-hidden="true">{logo_dupe}</ul></div>
+    </div>
+  </section>
+
+  <section class="section" id="{nav_ids[3]}">
+    <div class="sec-head reveal"><span class="kicker">04 — {e(c["edu_kicker"])}</span><h2>{c["edu_title"]}</h2></div>
     <div class="edu-grid">{edu}</div>
   </section>
 
-  <section class="section contact" id="{nav_ids[3]}">
+  <section class="section contact" id="{nav_ids[4]}">
     <div class="contact-wrap reveal">
       <div class="contact-info">
-        <span class="kicker">04 — {e(c["contact_kicker"])}</span>
+        <span class="kicker">05 — {e(c["contact_kicker"])}</span>
         <h2>{c["contact_title"]}</h2>
         <p class="lead">{e(c["contact_lead"])}</p>
         <div class="channels">
